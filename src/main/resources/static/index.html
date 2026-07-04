@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Assistant - Connect</title>
+    <link rel="icon" type="image/webp" href="/mascot/moon.webp?v=20260410-favicon-v1">
+    <link rel="shortcut icon" type="image/webp" href="/mascot/moon.webp?v=20260410-favicon-v1">
+    <link rel="stylesheet" href="/styles.css?v=20260410-tabs-theme-v2">
+</head>
+<body>
+<!-- Фоновое видео -->
+<video class="bg-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+    <source src="/mascot/Honkai Star Rail Train Menu launch.webm?v=20260404-infofix" type="video/webm">
+</video>
+<!-- Основной контейнер страницы -->
+<div class="page">
+    <!-- Заголовок страницы -->
+    <header class="hero">
+            <p class="eyebrow">Course Project</p>
+        <div class="hero-info-block" aria-hidden="true">
+            <p class="hero-info-line"><span>DB</span><strong>PostgreSQL</strong></p>
+            <p class="hero-info-line"><span>MODE</span><strong>Read-only</strong></p>
+            <p class="hero-info-line"><span>STEP</span><strong>Connect</strong></p>
+        </div>
+        <img class="hero-mascot-center" src="/mascot/moon.webp" alt="" aria-hidden="true">
+        <h1>SQL Assistant</h1>
+        <p class="subtitle">
+            Connecting to a PostgreSQL database.
+        </p>
+    </header>
+
+    <!-- Форма подключения к базе данных -->
+    <main class="grid grid-single">
+        <section class="card">
+            <h2>Database connection</h2>
+            <form id="connection-form" class="form-grid">
+                <label>
+                    <span>Host</span>
+                    <input id="host" type="text" value="localhost" required>
+                </label>
+                <label>
+                    <span>Port</span>
+                    <input id="port" type="number" value="5432" min="1" max="65535" required>
+                </label>
+                <label>
+                    <span>Database</span>
+                    <input id="database" type="text" value="postgres" required>
+                </label>
+                <label>
+                    <span>Username</span>
+                    <input id="username" type="text" value="postgres" required>
+                </label>
+                <label class="full">
+                    <span>Password</span>
+                    <input id="password" type="password" value="postgres" required>
+                </label>
+                <div class="full connection-actions">
+                    <button id="connect-button" type="submit">Connect to database</button>
+                </div>
+            </form>
+        </section>
+    </main>
+</div>
+<!-- Плавающая панель статуса подключения -->
+<div id="connection-status" class="connection-status neutral">
+    <img
+        id="status-mascot"
+        class="status-mascot"
+        src="/mascot/input.webp"
+        data-success-src="/mascot/success.webp"
+        data-error-src="/mascot/error.webp"
+        alt=""
+        aria-hidden="true"
+    >
+    <span id="connection-status-text">Enter connection details and click "Connect to database".</span>
+</div>
+<!-- Логика страницы подключения -->
+<script src="/connect.js"></script>
+</body>
+</html>

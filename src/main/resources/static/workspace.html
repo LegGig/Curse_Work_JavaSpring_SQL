@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Assistant - Analyze & Optimize</title>
+    <link rel="icon" type="image/webp" href="/mascot/moon.webp?v=20260410-favicon-v1">
+    <link rel="shortcut icon" type="image/webp" href="/mascot/moon.webp?v=20260410-favicon-v1">
+    <link rel="stylesheet" href="/styles.css?v=20260410-tabs-theme-v2">
+</head>
+<body>
+<!-- Фоновое видео -->
+<video class="bg-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+    <source src="/mascot/Honkai Star Rail Train Menu launch.webm?v=20260404-infofix" type="video/webm">
+</video>
+<!-- Основной контейнер страницы -->
+<div class="page">
+    <!-- Заголовок рабочей области -->
+    <header class="hero">
+            <p class="eyebrow">Course Project</p>
+        <div class="hero-info-block" aria-hidden="true">
+            <p class="hero-info-line"><span>DB</span><strong>PostgreSQL</strong></p>
+            <p class="hero-info-line"><span>MODE</span><strong>Read-only</strong></p>
+            <p class="hero-info-line"><span>STEP</span><strong>Analyze / Optimize</strong></p>
+        </div>
+        <img class="hero-mascot-center" src="/mascot/moon.webp" alt="" aria-hidden="true">
+        <h1>SQL Assistant</h1>
+    </header>
+
+    <!-- Панель активного подключения -->
+    <section class="workspace-toolbar">
+        <p id="connection-badge" class="connection-badge">Connection not found.</p>
+        <button id="disconnect-button" type="button" class="ghost-button">Change connection</button>
+    </section>
+
+    <!-- Отдельный блок сводки по схеме базы данных -->
+    <section class="card schema-card">
+        <div class="section-heading">
+            <div>
+                <h2>Schema summary</h2>
+                <p class="section-subtitle">The extracted database schema will appear here after a successful analysis request</p>
+            </div>
+        </div>
+        <div id="workspace-schema-output" class="result-overview">
+            <div class="result-empty">Run an analysis request to load the current schema summary.</div>
+        </div>
+    </section>
+
+    <!-- Рабочие формы анализа и оптимизации -->
+    <main class="grid">
+        <!-- Форма анализа вопроса -->
+        <section class="card">
+            <h2>Analyze query</h2>
+            <form id="analyze-form" class="stack">
+                <label>
+                    <span>Question</span>
+                    <textarea id="question" rows="5" required>Show average salary by department for the last 3 years</textarea>
+                </label>
+                <label>
+                    <span>Row limit</span>
+                    <input id="row-limit" type="number" value="100" min="0" max="100" step="1" required>
+                </label>
+                <label class="inline">
+                    <input id="include-plan" type="checkbox" checked>
+                    <span>Include plan summary</span>
+                </label>
+                <button type="submit">Analyze SQL</button>
+            </form>
+            <!-- Вывод результата анализа -->
+            <section class="result-shell" data-result-shell>
+                <div class="result-tabs" role="tablist" aria-label="Analyze result view">
+                    <button
+                        type="button"
+                        class="result-tab is-active"
+                        role="tab"
+                        aria-selected="true"
+                        data-result-tab="analyze-overview"
+                    >
+                        Overview
+                    </button>
+                    <button
+                        type="button"
+                        class="result-tab"
+                        role="tab"
+                        aria-selected="false"
+                        data-result-tab="analyze-json"
+                    >
+                        JSON
+                    </button>
+                </div>
+                <div
+                    id="analyze-overview"
+                    class="result-panel is-active"
+                    role="tabpanel"
+                >
+                    <div id="analyze-friendly-output" class="result-overview">
+                        <div class="result-empty">Run an analysis request to see a formatted result.</div>
+                    </div>
+                </div>
+                <div
+                    id="analyze-json"
+                    class="result-panel"
+                    role="tabpanel"
+                    hidden
+                >
+                    <textarea
+                        id="analyze-json-output"
+                        class="output output-json"
+                        readonly
+                    >Waiting for analysis request...</textarea>
+                </div>
+            </section>
+        </section>
+
+        <!-- Форма оптимизации SQL -->
+        <section class="card">
+            <h2>Optimize query</h2>
+            <form id="optimize-form" class="stack">
+                <label>
+                    <span>SQL</span>
+                    <textarea id="sql" rows="7" required>SELECT * FROM employees WHERE department_id = 10 ORDER BY created_at</textarea>
+                </label>
+                <label class="inline">
+                    <input id="include-index-advice" type="checkbox" checked>
+                    <span>Include index advice</span>
+                </label>
+                <button type="submit">Optimize SQL</button>
+            </form>
+            <!-- Вывод результата оптимизации -->
+            <section class="result-shell" data-result-shell>
+                <div class="result-tabs" role="tablist" aria-label="Optimize result view">
+                    <button
+                        type="button"
+                        class="result-tab is-active"
+                        role="tab"
+                        aria-selected="true"
+                        data-result-tab="optimize-overview"
+                    >
+                        Overview
+                    </button>
+                    <button
+                        type="button"
+                        class="result-tab"
+                        role="tab"
+                        aria-selected="false"
+                        data-result-tab="optimize-json"
+                    >
+                        JSON
+                    </button>
+                </div>
+                <div
+                    id="optimize-overview"
+                    class="result-panel is-active"
+                    role="tabpanel"
+                >
+                    <div id="optimize-friendly-output" class="result-overview">
+                        <div class="result-empty">Run an optimization request to see a formatted result.</div>
+                    </div>
+                </div>
+                <div
+                    id="optimize-json"
+                    class="result-panel"
+                    role="tabpanel"
+                    hidden
+                >
+                    <textarea
+                        id="optimize-json-output"
+                        class="output output-json"
+                        readonly
+                    >Waiting for optimization request...</textarea>
+                </div>
+            </section>
+        </section>
+    </main>
+</div>
+<!-- Плавающая панель статуса работы -->
+<div id="connection-status" class="connection-status neutral">
+    <img
+        id="status-mascot"
+        class="status-mascot"
+        src="/mascot/input.webp"
+        data-success-src="/mascot/success.webp"
+        data-error-src="/mascot/error.webp"
+        alt=""
+        aria-hidden="true"
+    >
+    <span id="connection-status-text">Ready to work.</span>
+</div>
+<!-- Логика рабочей страницы -->
+<script src="/workspace.js?v=20260410-collapsible-v2"></script>
+</body>
+</html>
